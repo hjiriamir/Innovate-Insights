@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Innovate Insights Consulting symbol">
+  <title>Innovate Insights Consulting</title>
+  <g stroke="none" stroke-linejoin="round">
+    <!-- Upper turquoise folded chevrons -->
+    <path fill="#12C9A5" d="M29 4 44 12.5 44 24 29 15.5Z"/>
+    <path fill="#0BBE9E" d="M29 18 44 26.5 44 38 29 29.5Z"/>
+    <path fill="#FFFFFF" d="M29 15.5 44 24 39.2 26.8 24.2 18.2Z"/>
+    <path fill="#FFFFFF" d="M29 29.5 44 38 39.2 40.8 24.2 32.2Z"/>
+
+    <!-- Left / purple ribbon -->
+    <path fill="#252A86" d="M5 26 29 12.2 29 27.4 5 41.2Z"/>
+    <path fill="#32108B" d="M5 41.2 29 55 42 47.5 18 33.7Z"/>
+
+    <!-- Right / teal ribbon -->
+    <path fill="#0FC6A2" d="M29 29.5 44 38 59 46.7 59 32 44 23.3Z"/>
+    <path fill="#079D98" d="M59 46.7 29 64 29 48.8 59 32Z"/>
+  </g>
+</svg>
