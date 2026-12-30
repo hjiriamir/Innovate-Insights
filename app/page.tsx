@@ -1,8 +1,11 @@
+import { Header } from '../components/header'
 import {
-  Header, Hero, StatsBand, TrainingSection, WhySection, MethodSection,
+  Hero, StatsBand, WhySection,
   CruiseSection, TeamSection, TestimonialsSection, FaqSection,
   ContactSection, CtaBand, Footer,
 } from './sections'
+import { TrainingSection } from '../components/services'
+import { MethodSection } from '../components/method'
 
 export default function Page() {
   return (
