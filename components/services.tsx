@@ -1082,16 +1082,25 @@ export function TrainingSection() {
                   variant="banner"
                   className="h-full w-full object-cover"
                 />
-                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--brand-navy)] via-[var(--brand-navy)]/55 to-[var(--brand-navy)]/10" />
+                {/* Dégradé non-interactif */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--brand-navy)] via-[var(--brand-navy)]/55 to-[var(--brand-navy)]/10"
+                />
+                {/* Bouton Fermer : z-30, pointer-events-auto, au-dessus de tout */}
                 <button
                   type="button"
-                  onClick={() => setActiveId(null)}
-                  className="absolute right-4 top-4 grid size-9 place-items-center rounded-lg bg-white/15 text-white backdrop-blur transition-colors hover:bg-white/25"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setActiveId(null)
+                  }}
+                  className="absolute right-3 top-3 z-30 grid size-10 place-items-center rounded-lg bg-white/20 text-white shadow-lg backdrop-blur transition-colors hover:bg-white/30 active:scale-95"
                   aria-label={tr(lang, TServices.closeLabel)}
                 >
-                  <CloseIcon className="size-4" aria-hidden="true" />
+                  <CloseIcon className="size-5" aria-hidden="true" />
                 </button>
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                {/* Contenu texte du bandeau : pointer-events-none pour ne pas gêner */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 sm:p-6">
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[.14em] text-white/90 backdrop-blur">
                     {active.categoryLabel ?? tr(lang, TServices.eyebrow)}
                   </span>
@@ -1107,6 +1116,7 @@ export function TrainingSection() {
                 </div>
               </div>
 
+              {/* Corps */}
               <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8">
                 {active.imageCaption && (
                   <p className="mb-5 text-[11px] leading-snug text-muted-foreground">
@@ -1168,6 +1178,7 @@ export function TrainingSection() {
                 </div>
               </div>
 
+              {/* Footer sticky : bouton Fermer principal + secondaire */}
               <div className="flex shrink-0 gap-2 border-t border-border bg-background/95 px-6 py-4 backdrop-blur sm:px-8">
                 <a href="#contact" onClick={() => setActiveId(null)} className="button-primary flex-1">
                   {tr(lang, TServices.cta)} <ArrowRight className="size-4" aria-hidden="true" />

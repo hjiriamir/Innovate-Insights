@@ -70,6 +70,7 @@ export function TeamSection() {
                 key={person.name}
                 className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--brand-sky)_45%,var(--border))] hover:shadow-[0_22px_50px_rgb(10_42_102_/_10%)]"
               >
+                {/* Liseré supérieur dégradé */}
                 <span
                   aria-hidden="true"
                   className={`absolute inset-x-0 top-0 z-10 h-1.5 ${
@@ -79,9 +80,11 @@ export function TeamSection() {
                   }`}
                 />
 
-                <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-start sm:p-6">
+                {/* Layout : centré sur mobile, en ligne sur desktop */}
+                <div className="flex flex-col items-center gap-4 p-5 text-center sm:flex-row sm:items-start sm:gap-5 sm:p-6 sm:text-left">
+                  {/* Photo : carrée arrondie sur mobile, portrait 3:4 sur desktop */}
                   <div
-                    className={`relative aspect-[3/4] w-32 shrink-0 overflow-hidden rounded-xl ring-2 ring-[var(--brand-sky)]/20 shadow-md sm:w-36 ${
+                    className={`relative size-32 shrink-0 overflow-hidden rounded-2xl ring-2 ring-[var(--brand-sky)]/20 shadow-md sm:aspect-[3/4] sm:h-auto sm:w-36 sm:rounded-xl ${
                       isTeal
                         ? 'bg-gradient-to-br from-[#0d8a72]/15 to-[var(--muted)]'
                         : 'bg-gradient-to-br from-[var(--brand-navy)]/15 to-[var(--muted)]'
@@ -102,6 +105,7 @@ export function TeamSection() {
                     </span>
                   </div>
 
+                  {/* Infos */}
                   <div className="min-w-0 flex-1">
                     <h3 className="text-lg font-semibold tracking-tight sm:text-xl">
                       {person.name}
@@ -110,7 +114,7 @@ export function TeamSection() {
                       {person.role}
                     </p>
 
-                    <div className="mt-3 flex items-start gap-2 text-sm font-medium">
+                    <div className="mt-3 flex items-start justify-center gap-2 text-sm font-medium sm:justify-start">
                       <Check
                         className={`mt-0.5 size-4 shrink-0 ${
                           isTeal ? 'text-[var(--brand-teal)]' : 'text-[var(--brand-blue)]'
@@ -120,7 +124,7 @@ export function TeamSection() {
                       <span>{person.specialty}</span>
                     </div>
 
-                    <div className="mt-3 flex flex-wrap gap-1.5">
+                    <div className="mt-3 flex flex-wrap justify-center gap-1.5 sm:justify-start">
                       {person.tags.map((tag) => (
                         <span
                           key={tag}
@@ -133,6 +137,7 @@ export function TeamSection() {
                   </div>
                 </div>
 
+                {/* Pied d'actions */}
                 <div className="flex items-center justify-between gap-3 border-t border-border/70 bg-muted/40 px-5 py-3 sm:px-6">
                   <a
                     href={person.phoneHref}
