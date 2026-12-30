@@ -96,13 +96,6 @@ export function TeamSection() {
                       tone={person.tone}
                       name={person.name}
                     />
-                    <span
-                      className={`absolute left-2 top-2 z-10 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-[.12em] text-white shadow-sm backdrop-blur ${
-                        isTeal ? 'bg-[#0d8a72]/85' : 'bg-[var(--brand-navy)]/85'
-                      }`}
-                    >
-                      {tr(lang, T.team.role)}
-                    </span>
                   </div>
 
                   {/* Infos */}
